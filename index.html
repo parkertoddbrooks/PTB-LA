@@ -5,21 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Parker's Soundboard</title>
     <style>
-        html { background: #232323 url("media/images/ptb_bg.jpg"); }
-        body { color: white; font: 1rem Arial, sans-serif; }
-        h1 { text-shadow: 0 1px 3px black; }
+        html {
+            background: #232323 url("media/images/ptb_bg.jpg") repeat left top;
+            background-size: clamp(20rem, min(68vw, 87svh), 85rem) auto;
+        }
+        body {
+            margin: 0;
+            color: white;
+            font: clamp(.8125rem, min(calc(.5rem + .65vw), 2.3svh), 1.625rem) Arial, sans-serif;
+        }
+        main { padding: .55em .75em .85em; }
+        h1 {
+            margin: .35em 0 .7em;
+            font-size: 2.5em;
+            line-height: 1.1;
+            text-shadow: 0 .04em .1em black;
+        }
+        #soundboard {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: clamp(.35em, 1svh, .65em) .95em;
+        }
         button {
             background: #f2f2f2;
-            border: 1px solid black;
-            border-radius: 5px;
+            border: max(1px, .075em) solid black;
+            border-radius: .4em;
             color: black;
             cursor: pointer;
-            margin: 5px;
-            padding: 5px;
+            font: inherit;
+            line-height: 1.2;
+            max-inline-size: 100%;
+            min-block-size: clamp(1.9em, 4.3svh, 2.2em);
+            overflow-wrap: anywhere;
+            padding: clamp(.25em, .6svh, .4em) .48em;
             text-transform: uppercase;
         }
         button:hover { background: #ccc; }
         button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+        @media (max-width: 48rem) {
+            #soundboard { gap: .4em .75em; }
+        }
+        @media (pointer: coarse) {
+            button { min-block-size: max(44px, 2.2em); }
+        }
     </style>
 </head>
 <body>
